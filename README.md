@@ -2,6 +2,8 @@
 
 A CS410 app for finding a concert buddy. Choose a concert and enter your music interests and preferences to get up to five matching profiles. The three concerts and 30 profiles are fictional.
 
+[Tutorial video](https://mediaspace.illinois.edu/media/t/1_2rto1c9h)
+
 ## Run it
 
 Use Python 3.12. Open a terminal in the project folder.
