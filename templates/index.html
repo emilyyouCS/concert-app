@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concert Companion Finder</title>
+  <style>
+    body { font: 16px/1.5 Arial, sans-serif; max-width: 700px; margin: 30px auto; padding: 0 18px; color: #222; }
+    h1 { font-size: 26px; }
+    label { display: block; margin-top: 16px; }
+    select, textarea { box-sizing: border-box; width: 100%; font: inherit; padding: 8px; margin: 5px 0; }
+    button { font: inherit; padding: 8px 16px; margin-top: 10px; cursor: pointer; }
+    article { border-top: 1px solid #ccc; padding: 12px 0; }
+    article h3, article p { margin: 6px 0; }
+    .error { color: #a00; }
+  </style>
+</head>
+<body>
+  <h1>Concert Companion Finder</h1>
+  <p>Select a concert and describe the kind of companion you are looking for.</p>
+  <p><small>Class prototype. All concerts and profiles are fictional Houston examples.</small></p>
+
+  <form action="/" method="get">
+    <label for="concert">Concert</label>
+    <select id="concert" name="concert">
+      {% for concert in concerts %}
+      <option value="{{ concert.id }}" {% if concert.id == concert_id %}selected{% endif %}>{{ concert.name }} — {{ concert.area }}</option>
+      {% endfor %}
+    </select>
+    <label for="q">Music interests and concert preferences</label>
+    <textarea id="q" name="q" rows="3" maxlength="300" required placeholder="For example: indie rock, near the stage, arrive early">{{ query }}</textarea>
+    <button type="submit">Find companions</button>
+  </form>
+
+  {% if error %}
+  <p class="error" role="alert">{{ error }}</p>
+  {% elif searched %}
+  <h2>Search results</h2>
+  {% for profile in results %}
+  <article>
+    <h3>{{ loop.index }}. {{ profile.name }}</h3>
+    <p><strong>Music:</strong> {{ profile.interests }}</p>
+    <p><strong>Preferences:</strong> {{ profile.preferences }}</p>
+  </article>
+  {% else %}
+  <p>No matching profiles found for this concert. Try different words.</p>
+  {% endfor %}
+  {% endif %}
+</body>
+</html>
